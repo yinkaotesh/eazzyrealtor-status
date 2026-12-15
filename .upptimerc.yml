@@ -1,31 +1,43 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Upptime config for the EazzyRealtor status repo (yinkaotesh/eazzyrealtor-status).
+# Replace the whole .upptimerc.yml in the new repo with this file.
+owner: yinkaotesh
+repo: eazzyrealtor-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: EazzyRealtor website
+    url: https://eazzyrealtor.com
+    maxResponseTime: 5000
+  - name: EazzyRealtor health (database)
+    url: https://eazzyrealtor.com/api/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+
+# Every outage opens a GitHub issue assigned to you; GitHub emails you about it.
+assignees:
+  - yinkaotesh
+
+# Optional extra email via Zoho SMTP. Leave commented out unless you add these repository secrets.
+# secrets:
+#   - NOTIFICATION_EMAIL
+#   - NOTIFICATION_EMAIL_FROM
+#   - NOTIFICATION_EMAIL_TO
+#   - NOTIFICATION_EMAIL_SMTP
+#   - NOTIFICATION_EMAIL_SMTP_HOST
+#   - NOTIFICATION_EMAIL_SMTP_PORT
+#   - NOTIFICATION_EMAIL_SMTP_USERNAME
+#   - NOTIFICATION_EMAIL_SMTP_PASSWORD
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  # Option A, no custom domain: site at https://yinkaotesh.github.io/eazzyrealtor-status
+  baseUrl: /eazzyrealtor-status
+  # Option B, custom domain: delete baseUrl above, uncomment cname, add Porkbun CNAME status -> yinkaotesh.github.io
+  # cname: status.eazzyrealtor.com
+  name: EazzyRealtor Status
+  introTitle: "EazzyRealtor service status"
+  introMessage: "Live availability of eazzyrealtor.com, checked every 5 minutes."
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: EazzyRealtor
+      href: https://eazzyrealtor.com
